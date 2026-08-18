@@ -10,22 +10,20 @@
 </head>
 <body>
 
-  <!-- Sticky Navigation -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary navigation">
     <div class="nav-container">
-      <div class="logo">NK<span class="dot">.</span></div>
+      <a href="#home" class="logo" aria-label="Nathaniel Kung'u home">NK<span class="dot">.</span></a>
       <div class="nav-links">
         <a href="#home">Home</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </div>
-      <div class="mobile-menu-btn" id="mobileMenuBtn">
-        <i class="fas fa-bars"></i>
-      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
     </div>
-    <!-- mobile dropdown -->
-    <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
       <a href="#home">Home</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
@@ -34,30 +32,29 @@
   </nav>
 
   <main>
-    <!-- Hero Section -->
-    <section id="home" class="hero">
+    <section id="home" class="hero" aria-label="Introduction">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="greeting">Hello, I'm</div>
-          <h1 class="name">Nathaniel Kung'u Ng’ang’a</h1>
+          <p class="greeting">Hello, I'm</p>
+          <h1 class="name">Nathaniel Kung'u Ng'ang'a</h1>
           <div class="typed-wrapper">
-            <span class="static-text">I craft </span>
-            <span class="dynamic-text" id="dynamicText"></span>
+            <span class="static-text">I craft</span>
+            <span class="dynamic-text" id="dynamicText" aria-live="polite"></span>
           </div>
           <p class="hero-desc">
-            Passionate web app developer with expertise in building modern, responsive, and high-performance web applications. 
+            Passionate web app developer with expertise in building modern, responsive, and high-performance web applications.
             I turn ideas into digital experiences using JavaScript, React, Node.js, and modern CSS.
           </p>
           <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">View Work <i class="fas fa-arrow-right"></i></a>
+            <a href="#projects" class="btn btn-primary">View Work <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             <a href="#contact" class="btn btn-outline">Contact Me</a>
           </div>
           <div class="contact-info-hero">
-            <span><i class="fas fa-envelope"></i> kungun78@gmail.com</span>
-            <span><i class="fas fa-phone-alt"></i> +254768341645</span>
+            <span><i class="fas fa-envelope" aria-hidden="true"></i> kungun78@gmail.com</span>
+            <span><i class="fas fa-phone-alt" aria-hidden="true"></i> +254768341645</span>
           </div>
         </div>
-        <div class="hero-image">
+        <div class="hero-image" aria-hidden="true">
           <div class="code-icon-bg">
             <i class="fas fa-laptop-code"></i>
           </div>
@@ -74,81 +71,74 @@
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
+    <section id="skills" class="skills" aria-label="Technical skills">
       <div class="container">
-        <div class="section-header">
+        <header class="section-header">
           <h2>Technical Arsenal</h2>
           <p>Tools & technologies I master to build robust web apps</p>
-        </div>
-        <div class="skills-grid" id="skillsGrid">
-          <!-- skills will be injected via JS but fallback included -->
-        </div>
+        </header>
+        <div class="skills-grid" id="skillsGrid"></div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
+    <section id="projects" class="projects" aria-label="Featured projects">
       <div class="container">
-        <div class="section-header">
+        <header class="section-header">
           <h2>Featured Projects</h2>
           <p>Real-world web apps that demonstrate my full-stack capabilities</p>
-        </div>
-        <div class="projects-grid" id="projectsGrid">
-          <!-- dynamic projects from JS -->
-        </div>
+        </header>
+        <div class="projects-grid" id="projectsGrid"></div>
       </div>
     </section>
 
-    <!-- Contact Section + dynamic counter demo -->
-    <section id="contact" class="contact">
+    <section id="contact" class="contact" aria-label="Contact information">
       <div class="container contact-container">
-        <div class="contact-info-card">
+        <article class="contact-info-card">
           <h2>Let's Connect</h2>
           <p>Got a project in mind or just want to chat? Reach out anytime.</p>
           <ul class="contact-details">
-            <li><i class="fas fa-user"></i> Nathaniel Kung'u Ng’ang’a</li>
-            <li><i class="fas fa-envelope"></i> kungun78@gmail.com</li>
-            <li><i class="fas fa-phone-alt"></i> +254768341645</li>
-            <li><i class="fab fa-github"></i> github.com/kungunathan</li>
-            
+            <li><i class="fas fa-user" aria-hidden="true"></i> Nathaniel Kung'u Ng'ang'a</li>
+            <li><i class="fas fa-envelope" aria-hidden="true"></i> kungun78@gmail.com</li>
+            <li><i class="fas fa-phone-alt" aria-hidden="true"></i> +254768341645</li>
+            <li><i class="fab fa-github" aria-hidden="true"></i> github.com/kungunathan</li>
           </ul>
-        </div>
+        </article>
         <div class="contact-form-wrapper">
-          <form id="demoContactForm" class="demo-form">
+          <form id="contactForm" class="contact-form" novalidate>
             <h3>Send a quick message</h3>
             <div class="form-group">
-              <input type="text" id="visitorName" placeholder="Your name" required>
+              <label for="visitorName" class="sr-only">Your name</label>
+              <input type="text" id="visitorName" name="name" placeholder="Your name" required autocomplete="name">
             </div>
             <div class="form-group">
-              <input type="email" id="visitorEmail" placeholder="Email address" required>
+              <label for="visitorEmail" class="sr-only">Email address</label>
+              <input type="email" id="visitorEmail" name="email" placeholder="Email address" required autocomplete="email">
             </div>
             <div class="form-group">
-              <textarea rows="4" id="visitorMsg" placeholder="Tell me about your idea..."></textarea>
+              <label for="visitorMsg" class="sr-only">Message</label>
+              <textarea rows="4" id="visitorMsg" name="message" placeholder="Tell me about your idea..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
-            <div id="formFeedback" class="form-feedback"></div>
+            <button type="submit" class="btn btn-primary submit-btn">Send Message <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+            <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
           </form>
-          <!-- live interactive widget: project counter demo -->
           <div class="interactive-demo">
-            <p><i class="fas fa-chart-line"></i> Web App Impact Metric</p>
+            <p><i class="fas fa-chart-line" aria-hidden="true"></i> Web App Impact Metric</p>
             <div class="counter-demo">
               <span id="impactCounter">0</span> <span>projects delivered +</span>
-              <button id="incrementCounter" class="mini-btn"><i class="fas fa-plus-circle"></i> Simulate</button>
+              <button id="incrementCounter" class="mini-btn"><i class="fas fa-plus-circle" aria-hidden="true"></i> Simulate</button>
             </div>
             <small>Click to reflect growing experience — dynamic JS interaction</small>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container">
-        <p>© 2025 Nathaniel Kung'u Ng’ang’a — Built with <i class="fas fa-heart"></i> using HTML, CSS, and JavaScript </p>   
-      </div>
-    </footer>
   </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="currentYear">2025</span> Nathaniel Kung'u Ng'ang'a — Built with <i class="fas fa-heart" aria-hidden="true"></i> using HTML, CSS, and JavaScript</p>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
